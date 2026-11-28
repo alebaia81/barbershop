@@ -3,8 +3,8 @@ import { siteConfig } from '../config/siteConfig';
 export function MethodSection() {
   return (
     <section
-      id="metodo"
-      aria-labelledby="metodo-heading"
+      id="chi-siamo"
+      aria-labelledby="chi-siamo-heading"
       className="py-24 sm:py-28 border-t border-[#26262C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -24,10 +24,10 @@ export function MethodSection() {
           {/* 3 Numbered Pillars Column */}
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A065] mb-3">
-              Metodo &amp; Esperienza
+              Chi Siamo
             </p>
             <h2
-              id="metodo-heading"
+              id="chi-siamo-heading"
               className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F4F2ED]"
             >
               Disciplina artigianale, estetica essenziale.

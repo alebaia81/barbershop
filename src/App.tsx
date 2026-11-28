@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { siteConfig } from './config/siteConfig';
 import { Navbar, type AppRoute } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { FeaturedServicesSection } from './components/FeaturedServicesSection';
 import { ListinoPage } from './components/ListinoPage';
 import { MethodSection } from './components/MethodSection';
@@ -76,6 +77,7 @@ export function App() {
         ) : (
           <>
             <HeroSection onOpenListino={() => navigate('listino')} />
+            <ReviewsSection />
             <FeaturedServicesSection
               onOpenListino={() => navigate('listino')}
             />

@@ -23,8 +23,8 @@ export function FooterSection() {
 
   return (
     <footer
-      id="studio"
-      aria-labelledby="studio-heading"
+      id="contatti"
+      aria-labelledby="contatti-heading"
       className="border-t border-[#26262C] bg-[#0D0D0F] pt-20 pb-28 md:pb-14"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -39,7 +39,7 @@ export function FooterSection() {
                 className="h-[44px] w-auto object-contain brightness-0 invert opacity-95 shrink-0"
               />
               <h2
-                id="studio-heading"
+                id="contatti-heading"
                 className="font-display text-lg font-semibold tracking-[0.22em] text-[#F4F2ED] uppercase"
               >
                 {siteConfig.brandName}

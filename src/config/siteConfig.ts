@@ -37,6 +37,15 @@ export interface LookbookItem {
   category: string;
 }
 
+export interface ReviewItem {
+  id: string;
+  author: string;
+  service: string;
+  rating: number;
+  text: string;
+  date: string;
+}
+
 export interface SiteConfig {
   brandName: string;
   payoff: string;
@@ -78,6 +87,11 @@ export interface SiteConfig {
   }[];
   methodPillars: MethodPillar[];
   lookbook: LookbookItem[];
+  reviews: {
+    averageRating: string;
+    totalCount: number;
+    items: ReviewItem[];
+  };
 }
 
 const asset = (path: string) =>
@@ -396,14 +410,44 @@ export const siteConfig: SiteConfig = {
       src: asset('images/hero.avif'),
       alt: 'Atmosfera architettonica e minimalista di Barber Shop',
       caption: 'Spazio & Atmosfera',
-      category: 'Studio',
+      category: 'Salone',
     },
     {
       id: 'look-tools',
       src: asset('images/tools.avif'),
       alt: 'Strumenti sartoriali da barbiere in acciaio e bronzo',
       caption: 'Strumenti & Dettaglio',
-      category: 'Metodo',
+      category: 'Strumenti',
     },
   ],
+  reviews: {
+    averageRating: '4.9',
+    totalCount: 128,
+    items: [
+      {
+        id: 'rev-1',
+        author: 'Lorenzo M.',
+        service: 'Taglio uomo classico',
+        rating: 5,
+        text: 'Ambiente curato nei minimi dettagli e puntualità impeccabile. Il taglio tiene benissimo la forma anche dopo settimane: si percepisce subito la precisione sartoriale.',
+        date: '2 settimane fa',
+      },
+      {
+        id: 'rev-2',
+        author: 'Matteo R.',
+        service: "Combo taglio uomo + rasatura barba all'italiana",
+        rating: 5,
+        text: 'Un vero momento di pausa. Doppia applicazione di panno caldo, prodotti eccellenti e attenzione reale alle proporzioni del viso. Il miglior barbershop provato finora.',
+        date: '1 mese fa',
+      },
+      {
+        id: 'rev-3',
+        author: 'Federico G.',
+        service: 'Rasatura barba tradizionale',
+        rating: 5,
+        text: 'Consulenza iniziale molto chiara e mano estremamente precisa. Atmosfera rilassata, pulita e senza fretta: si esce davvero soddisfatti.',
+        date: '1 mese fa',
+      },
+    ],
+  },
 };

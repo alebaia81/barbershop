@@ -63,29 +63,29 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </li>
             <li>
               <a
-                href="/#metodo"
-                onClick={(e) => handleLinkClick(e, 'home', 'metodo')}
+                href="/#chi-siamo"
+                onClick={(e) => handleLinkClick(e, 'home', 'chi-siamo')}
                 className="text-sm font-medium text-[#9CA3AF] hover:text-[#F4F2ED] transition-colors tracking-wide"
               >
-                Metodo
+                Chi Siamo
               </a>
             </li>
             <li>
               <a
-                href="/#lookbook"
-                onClick={(e) => handleLinkClick(e, 'home', 'lookbook')}
+                href="/#galleria"
+                onClick={(e) => handleLinkClick(e, 'home', 'galleria')}
                 className="text-sm font-medium text-[#9CA3AF] hover:text-[#F4F2ED] transition-colors tracking-wide"
               >
-                Lookbook
+                Galleria
               </a>
             </li>
             <li>
               <a
-                href="/#studio"
-                onClick={(e) => handleLinkClick(e, 'home', 'studio')}
+                href="/#contatti"
+                onClick={(e) => handleLinkClick(e, 'home', 'contatti')}
                 className="text-sm font-medium text-[#9CA3AF] hover:text-[#F4F2ED] transition-colors tracking-wide"
               >
-                Studio
+                Contatti
               </a>
             </li>
           </ul>
@@ -146,29 +146,29 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </li>
             <li>
               <a
-                href="/#metodo"
-                onClick={(e) => handleLinkClick(e, 'home', 'metodo')}
+                href="/#chi-siamo"
+                onClick={(e) => handleLinkClick(e, 'home', 'chi-siamo')}
                 className="block py-1 text-sm font-medium text-[#F4F2ED] hover:text-[#C5A065] transition-colors"
               >
-                Metodo
+                Chi Siamo
               </a>
             </li>
             <li>
               <a
-                href="/#lookbook"
-                onClick={(e) => handleLinkClick(e, 'home', 'lookbook')}
+                href="/#galleria"
+                onClick={(e) => handleLinkClick(e, 'home', 'galleria')}
                 className="block py-1 text-sm font-medium text-[#F4F2ED] hover:text-[#C5A065] transition-colors"
               >
-                Lookbook
+                Galleria
               </a>
             </li>
             <li>
               <a
-                href="/#studio"
-                onClick={(e) => handleLinkClick(e, 'home', 'studio')}
+                href="/#contatti"
+                onClick={(e) => handleLinkClick(e, 'home', 'contatti')}
                 className="block py-1 text-sm font-medium text-[#F4F2ED] hover:text-[#C5A065] transition-colors"
               >
-                Studio
+                Contatti
               </a>
             </li>
           </ul>

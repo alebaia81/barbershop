@@ -37,17 +37,17 @@ export function LookbookSection() {
 
   return (
     <section
-      id="lookbook"
-      aria-labelledby="lookbook-heading"
+      id="galleria"
+      aria-labelledby="galleria-heading"
       className="py-24 sm:py-28 border-t border-[#26262C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A065] mb-3">
-            Lookbook
+            Galleria
           </p>
           <h2
-            id="lookbook-heading"
+            id="galleria-heading"
             className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F4F2ED]"
           >
             Dettagli &amp; Atmosfera
