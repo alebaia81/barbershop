@@ -80,6 +80,9 @@ export interface SiteConfig {
   lookbook: LookbookItem[];
 }
 
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const siteConfig: SiteConfig = {
   brandName: 'Barber Shop',
   payoff: 'Contemporary Grooming & Barbershop',
@@ -98,10 +101,10 @@ export const siteConfig: SiteConfig = {
     tiktok: 'https://tiktok.com/@ateliergrooming',
   },
   media: {
-    logo: '/images/logo.png',
-    heroVideo: '/videos/hero.mp4',
-    heroPoster: '/images/hero.avif',
-    methodImage: '/images/tools.avif',
+    logo: asset('images/logo.png'),
+    heroVideo: asset('videos/hero.mp4'),
+    heroPoster: asset('images/hero.avif'),
+    methodImage: asset('images/tools.avif'),
   },
   schedule: [
     { dayIndex: 0, label: 'Domenica', slots: [] },
@@ -376,28 +379,28 @@ export const siteConfig: SiteConfig = {
   lookbook: [
     {
       id: 'look-cut',
-      src: '/images/cut.avif',
+      src: asset('images/cut.avif'),
       alt: 'Taglio sartoriale maschile eseguito con precisione in salone',
       caption: 'Taglio Sartoriale & Texture',
       category: 'Capelli',
     },
     {
       id: 'look-beard',
-      src: '/images/beard.avif',
+      src: asset('images/beard.avif'),
       alt: 'Rituale barba tradizionale con rifinitura di precisione',
       caption: 'Rituale Barba & Contorni',
       category: 'Barba',
     },
     {
       id: 'look-hero',
-      src: '/images/hero.avif',
+      src: asset('images/hero.avif'),
       alt: 'Atmosfera architettonica e minimalista di Barber Shop',
       caption: 'Spazio & Atmosfera',
       category: 'Studio',
     },
     {
       id: 'look-tools',
-      src: '/images/tools.avif',
+      src: asset('images/tools.avif'),
       alt: 'Strumenti sartoriali da barbiere in acciaio e bronzo',
       caption: 'Strumenti & Dettaglio',
       category: 'Metodo',

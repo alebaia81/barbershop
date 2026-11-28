@@ -10,10 +10,15 @@ import { BookingSection } from './components/BookingSection';
 import { FooterSection } from './components/FooterSection';
 import { MobileStickyCta } from './components/MobileStickyCta';
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 function getRouteFromLocation(): AppRoute {
-  return window.location.pathname.replace(/\/+$/, '') === '/listino'
-    ? 'listino'
-    : 'home';
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  const relativePath =
+    BASE_PATH && pathname.startsWith(BASE_PATH)
+      ? pathname.slice(BASE_PATH.length)
+      : pathname;
+  return relativePath === '/listino' ? 'listino' : 'home';
 }
 
 export function App() {
@@ -41,10 +46,11 @@ export function App() {
   }, [route, pendingScrollId]);
 
   const navigate = useCallback((nextRoute: AppRoute, hash?: string) => {
-    const targetPath = nextRoute === 'listino' ? '/listino' : '/';
+    const targetPath =
+      nextRoute === 'listino' ? `${BASE_PATH}/listino` : `${BASE_PATH}/`;
     const targetUrl =
       nextRoute === 'home' && hash && hash !== 'top'
-        ? `/#${hash}`
+        ? `${BASE_PATH}/#${hash}`
         : targetPath;
 
     if (window.location.pathname + window.location.hash !== targetUrl) {
