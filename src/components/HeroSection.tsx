@@ -1,0 +1,115 @@
+import { useEffect, useState } from 'react';
+import { ArrowDownRight, MessageCircle } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig';
+import { getOpeningStatus, type OpeningStatus } from '../utils/openingHours';
+
+interface HeroSectionProps {
+  onOpenListino: () => void;
+}
+
+export function HeroSection({ onOpenListino }: HeroSectionProps) {
+  const [status, setStatus] = useState<OpeningStatus>(() =>
+    getOpeningStatus(siteConfig.schedule)
+  );
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setStatus(getOpeningStatus(siteConfig.schedule));
+    }, 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const isExternal = siteConfig.bookingMode === 'external';
+  const primaryHref = isExternal ? siteConfig.externalBookingUrl : '#prenota';
+
+  return (
+    <section
+      id="top"
+      aria-label="Presentazione"
+      className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-20 md:py-28 overflow-hidden"
+    >
+      {/* Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster={siteConfig.media.heroPoster}
+        src={siteConfig.media.heroVideo}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+      />
+
+      {/* Dark editorial gradient overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#0D0D0F]/45 via-[#0D0D0F]/15 to-[#0D0D0F]/95"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#0D0D0F]/65 via-[#0D0D0F]/25 to-transparent"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8">
+        <div className="max-w-2xl">
+          {/* Live Opening Status Badge */}
+          <div
+            role="status"
+            aria-live="polite"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 rounded-sm bg-[#16161A]/85 backdrop-blur-sm border border-[#26262C]"
+          >
+            <span
+              aria-hidden="true"
+              className={`w-2 h-2 rounded-full ${
+                status.isOpen ? 'bg-emerald-400' : 'bg-[#C5A065]'
+              }`}
+            />
+            <span className="text-xs font-medium tracking-wide text-[#F4F2ED]">
+              {status.label}
+            </span>
+          </div>
+
+          {/* Eyebrow */}
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A065] mb-4">
+            {siteConfig.payoff}
+          </p>
+
+          {/* Editorial Headline */}
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.05] tracking-[-0.02em] text-[#F4F2ED]">
+            Architettura del taglio. Rituale contemporaneo.
+          </h1>
+
+          {/* Subtitle */}
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#9CA3AF] max-w-xl">
+            Precisione sartoriale, consulenza d&apos;immagine e cura autentica per capelli e barba in uno spazio essenziale e riservato.
+          </p>
+
+          {/* Dual CTA */}
+          <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a
+              href={primaryHref}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              {isExternal ? 'Prenota Online' : 'Prenota su WhatsApp'}
+            </a>
+
+            <a
+              href="/listino"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenListino();
+              }}
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A]/80 text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
+            >
+              Esplora Listino
+              <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
