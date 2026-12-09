@@ -26,7 +26,7 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
     <section
       id="top"
       aria-label="Presentazione"
-      className="relative min-h-[100svh] flex items-end md:items-center pt-28 pb-24 md:py-28 overflow-hidden"
+      className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-24 md:py-28 overflow-hidden"
     >
       {/* Background Video */}
       <video
@@ -40,14 +40,14 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
 
-      {/* Dark editorial gradient overlay */}
+      {/* Dark editorial gradient overlay (lighter & bottom-focused on mobile so the shop video shines) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#0D0D0F]/45 via-[#0D0D0F]/15 to-[#0D0D0F]/95"
+        className="absolute inset-0 bg-gradient-to-b from-[#0D0D0F]/20 via-transparent via-45% to-[#0D0D0F]/95 md:from-[#0D0D0F]/45 md:via-[#0D0D0F]/15 md:to-[#0D0D0F]/95"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#0D0D0F]/65 via-[#0D0D0F]/25 to-transparent"
+        className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#0D0D0F]/65 via-[#0D0D0F]/25 to-transparent"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8">
@@ -56,7 +56,7 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
           <div
             role="status"
             aria-live="polite"
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 rounded-sm bg-[#16161A]/85 backdrop-blur-sm border border-[#26262C]"
+            className="inline-flex items-center gap-2 px-3 py-1.5 mb-3 md:mb-7 rounded-sm bg-[#16161A]/80 backdrop-blur-sm border border-[#26262C]"
           >
             <span
               aria-hidden="true"
@@ -69,28 +69,28 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
             </span>
           </div>
 
-          {/* Eyebrow */}
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A065] mb-4">
+          {/* Eyebrow (desktop only to keep mobile Hero clean and open) */}
+          <p className="hidden md:block text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A065] mb-4">
             {siteConfig.payoff}
           </p>
 
           {/* Editorial Headline */}
-          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[4rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#F4F2ED]">
+          <h1 className="font-display text-[1.75rem] sm:text-5xl lg:text-[4rem] font-semibold leading-[1.1] md:leading-[1.08] tracking-[-0.02em] text-[#F4F2ED]">
             Il tuo barbiere a Caorso, aperto tutti i giorni.
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#F4F2ED]/80 max-w-xl">
+          {/* Subtitle (desktop only so the background video stays clearly visible on mobile) */}
+          <p className="hidden md:block mt-6 text-base sm:text-lg leading-relaxed text-[#F4F2ED]/80 max-w-xl">
             Taglio classico, barba, taglio bambini, pulizia del viso e filo. Orario continuato dalle 09:00 alle 21:00, dal lunedì alla domenica.
           </p>
 
-          {/* Dual CTA */}
-          <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          {/* Dual CTA (on mobile WhatsApp CTA lives in the sticky bar to avoid duplicate buttons) */}
+          <div className="mt-5 md:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
             <a
               href={primaryHref}
               target={isExternal ? '_blank' : undefined}
               rel={isExternal ? 'noopener noreferrer' : undefined}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+              className="hidden md:inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               {isExternal ? 'Prenota Online' : 'Prenota su WhatsApp'}
@@ -102,7 +102,7 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
                 e.preventDefault();
                 onOpenListino();
               }}
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A]/80 text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 md:px-7 md:py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A]/75 backdrop-blur-sm text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
             >
               Vedi il Listino
               <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
