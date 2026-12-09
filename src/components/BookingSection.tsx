@@ -56,9 +56,13 @@ export function BookingSection({
         : dayOption;
 
   const formattedMessage = useMemo(() => {
+    const serviceDetail = selectedService.duration
+      ? `${selectedService.duration} · ${selectedService.price}`
+      : selectedService.price;
+
     const lines = [
       `Ciao ${siteConfig.brandName}, vorrei prenotare un appuntamento:`,
-      `• Servizio: ${selectedService.name} (${selectedService.duration} · ${selectedService.price})`,
+      `• Servizio: ${selectedService.name} (${serviceDetail})`,
       `• Giorno preferito: ${resolvedDay}`,
       `• Fascia oraria: ${selectedTimeSlot.label} (${selectedTimeSlot.range})`,
     ];
@@ -172,7 +176,10 @@ export function BookingSection({
                         .filter((s) => s.category === category.id)
                         .map((service) => (
                           <option key={service.id} value={service.id}>
-                            {service.name} — {service.duration} · {service.price}
+                            {service.name} —{' '}
+                            {service.duration
+                              ? `${service.duration} · ${service.price}`
+                              : service.price}
                           </option>
                         ))}
                     </optgroup>
@@ -182,8 +189,9 @@ export function BookingSection({
                   Selezionato:{' '}
                   <span className="text-[#F4F2ED] font-medium">
                     {selectedService.name}
-                  </span>{' '}
-                  · {selectedService.duration} ·{' '}
+                  </span>
+                  {selectedService.duration ? ` · ${selectedService.duration}` : ''}{' '}
+                  ·{' '}
                   <span className="text-[#C5A065] font-semibold">
                     {selectedService.price}
                   </span>

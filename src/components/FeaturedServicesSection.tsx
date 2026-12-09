@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { siteConfig, type ServiceCategory } from '../config/siteConfig';
+import { ServiceIcon } from './ServiceIcon';
 
 interface FeaturedServicesSectionProps {
   onOpenListino: () => void;
@@ -58,15 +59,20 @@ export function FeaturedServicesSection({
                   {items.map((service) => (
                     <li
                       key={service.id}
-                      className="py-4 flex items-start justify-between gap-4"
+                      className="py-4 flex items-center justify-between gap-4"
                     >
-                      <div className="min-w-0">
-                        <span className="block text-sm sm:text-[15px] font-medium text-[#F4F2ED] leading-snug">
-                          {service.name}
-                        </span>
-                        <span className="mt-1 block text-xs text-[#9CA3AF]">
-                          {service.duration}
-                        </span>
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <ServiceIcon icon={service.icon} />
+                        <div className="min-w-0">
+                          <span className="block text-sm sm:text-[15px] font-medium text-[#F4F2ED] leading-snug">
+                            {service.name}
+                          </span>
+                          {service.duration && (
+                            <span className="mt-1 block text-xs text-[#9CA3AF]">
+                              {service.duration}
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <span className="font-display text-lg sm:text-xl font-medium text-[#C5A065] shrink-0 tabular-nums">

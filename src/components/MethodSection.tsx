@@ -14,7 +14,7 @@ export function MethodSection() {
             <div className="relative overflow-hidden rounded-sm border border-[#26262C] bg-[#16161A]">
               <img
                 src={siteConfig.media.methodImage}
-                alt="Strumenti sartoriali selezionati utilizzati in Barber Shop"
+                alt="Strumenti sartoriali selezionati utilizzati in Rocca Barber Caurs"
                 loading="lazy"
                 className="w-full aspect-[4/5] object-cover"
               />

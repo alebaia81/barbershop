@@ -2,12 +2,22 @@ export type BookingMode = 'whatsapp' | 'external';
 
 export type ServiceCategory = 'capelli' | 'barba' | 'trattamenti';
 
+export type ServiceIconType =
+  | 'scissors'
+  | 'scissors-comb'
+  | 'beard'
+  | 'kids'
+  | 'face-cleanser'
+  | 'thread'
+  | 'shampoo';
+
 export interface ServiceItem {
   id: string;
   name: string;
-  duration: string;
+  duration?: string;
   price: string;
   category: ServiceCategory;
+  icon: ServiceIconType;
   badge?: string;
   featured?: boolean;
 }
@@ -97,22 +107,25 @@ export interface SiteConfig {
 const asset = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
+const dailySlot: OpeningSlot[] = [{ open: '09:00', close: '21:00' }];
+
 export const siteConfig: SiteConfig = {
-  brandName: 'Barber Shop',
-  payoff: 'Contemporary Grooming & Barbershop',
+  brandName: 'ROCCA BARBER Caurs',
+  payoff: 'Barbershop & Grooming · Caorso',
   bookingMode: 'whatsapp',
   externalBookingUrl: 'https://www.treatwell.it/',
-  whatsappNumber: '393401234567',
-  phoneDisplay: '+39 02 8945 1234',
+  whatsappNumber: '393888369760',
+  phoneDisplay: '+39 388 836 9760',
   address: {
-    street: 'Via Brera 28',
-    city: '20121 Milano (MI)',
-    full: 'Via Brera 28, 20121 Milano (MI)',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Via+Brera+28,+20121+Milano+MI',
+    street: 'Via Roma 10/D',
+    city: 'Caorso (PC)',
+    full: 'Via Roma 10/D, Caorso (PC)',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Via+Roma+10%2FD,+Caorso+PC',
   },
   social: {
-    instagram: 'https://instagram.com/ateliergrooming',
-    tiktok: 'https://tiktok.com/@ateliergrooming',
+    instagram: 'https://instagram.com/roccabarbercaurs',
+    tiktok: 'https://tiktok.com/@roccabarbercaurs',
   },
   media: {
     logo: asset('images/logo.png'),
@@ -121,52 +134,17 @@ export const siteConfig: SiteConfig = {
     methodImage: asset('images/tools.avif'),
   },
   schedule: [
-    { dayIndex: 0, label: 'Domenica', slots: [] },
-    { dayIndex: 1, label: 'Lunedì', slots: [] },
-    {
-      dayIndex: 2,
-      label: 'Martedì',
-      slots: [
-        { open: '09:00', close: '13:00' },
-        { open: '14:30', close: '19:30' },
-      ],
-    },
-    {
-      dayIndex: 3,
-      label: 'Mercoledì',
-      slots: [
-        { open: '09:00', close: '13:00' },
-        { open: '14:30', close: '19:30' },
-      ],
-    },
-    {
-      dayIndex: 4,
-      label: 'Giovedì',
-      slots: [
-        { open: '09:00', close: '13:00' },
-        { open: '14:30', close: '19:30' },
-      ],
-    },
-    {
-      dayIndex: 5,
-      label: 'Venerdì',
-      slots: [
-        { open: '09:00', close: '13:00' },
-        { open: '14:30', close: '19:30' },
-      ],
-    },
-    {
-      dayIndex: 6,
-      label: 'Sabato',
-      slots: [
-        { open: '09:00', close: '13:00' },
-        { open: '14:30', close: '19:30' },
-      ],
-    },
+    { dayIndex: 0, label: 'Domenica', slots: dailySlot },
+    { dayIndex: 1, label: 'Lunedì', slots: dailySlot },
+    { dayIndex: 2, label: 'Martedì', slots: dailySlot },
+    { dayIndex: 3, label: 'Mercoledì', slots: dailySlot },
+    { dayIndex: 4, label: 'Giovedì', slots: dailySlot },
+    { dayIndex: 5, label: 'Venerdì', slots: dailySlot },
+    { dayIndex: 6, label: 'Sabato', slots: dailySlot },
   ],
   hoursSummary: [
-    { days: 'Mar – Sab', hours: '09:00 – 13:00 / 14:30 – 19:30' },
-    { days: 'Dom – Lun', hours: 'Chiuso', closed: true },
+    { days: 'Lunedì – Domenica', hours: '09:00 – 21:00' },
+    { days: 'Aperto tutti i giorni', hours: 'Non chiudiamo mai' },
   ],
   serviceCategories: [
     { id: 'capelli', label: 'Capelli' },
@@ -176,199 +154,68 @@ export const siteConfig: SiteConfig = {
   services: [
     // CAPELLI
     {
-      id: 'taglio-uomo-delux',
-      name: 'Taglio uomo Delux',
-      duration: '1 h',
-      price: '60 €',
+      id: 'taglio-classico',
+      name: 'Taglio classico',
+      price: '10 €',
       category: 'capelli',
+      icon: 'scissors',
       featured: true,
     },
     {
-      id: 'combo-taglio-barba-delux',
-      name: 'Combo taglio e barba Delux',
-      duration: '1 h 30 min',
-      price: '85 €',
-      category: 'capelli',
-    },
-    {
-      id: 'taglio-uomo-classico',
-      name: 'Taglio uomo classico',
-      duration: '30 min',
-      price: '33 €',
-      category: 'capelli',
-      featured: true,
-    },
-    {
-      id: 'taglio-bambino',
-      name: 'Taglio bambino 0-12 anni',
-      duration: '30 min',
-      price: '30 €',
-      category: 'capelli',
-    },
-    {
-      id: 'taglio-macchinetta',
-      name: 'Taglio a macchinetta misura unica',
-      duration: '15 min',
-      price: '20 €',
-      category: 'capelli',
-    },
-    {
-      id: 'combo-taglio-rasatura-italiana',
-      name: "Combo taglio uomo + rasatura barba all'italiana",
-      duration: '1 h',
-      price: '60 €',
-      category: 'capelli',
-      featured: true,
-    },
-    {
-      id: 'combo-luxury-vino',
-      name: "Combo luxury taglio uomo + rasatura barba all'italiana",
-      duration: '1 h',
-      price: '75 €',
-      category: 'capelli',
-      badge: 'con vino',
-    },
-    {
-      id: 'rasatura-testa-lama',
-      name: 'Rasatura testa a lama',
-      duration: '30 min',
-      price: '30 €',
-      category: 'capelli',
-    },
-    {
-      id: 'colore-capelli',
-      name: 'Colore capelli',
-      duration: '30 min',
-      price: '30 €',
-      category: 'capelli',
-    },
-    {
-      id: 'decolorazione-corti',
-      name: 'Decolorazione capelli corti',
-      duration: '1 h',
-      price: '55 €',
-      category: 'capelli',
-    },
-    {
-      id: 'decolorazione-lunghi',
-      name: 'Decolorazione capelli lunghi',
-      duration: '1 h',
-      price: '110 €',
-      category: 'capelli',
-    },
-    {
-      id: 'shampoo-piega',
-      name: 'Shampoo e piega',
-      duration: '15 min',
+      id: 'taglio-barba',
+      name: 'Taglio + barba',
       price: '15 €',
       category: 'capelli',
+      icon: 'scissors-comb',
+      featured: true,
     },
     {
-      id: 'taglio-uomo-bambino',
-      name: 'Taglio uomo + taglio bambino',
-      duration: '1 h',
-      price: '60 €',
+      id: 'taglio-bambini',
+      name: 'Taglio Bambini',
+      price: '10 €',
       category: 'capelli',
+      icon: 'kids',
     },
 
     // BARBA
     {
-      id: 'rasatura-barba-tradizionale',
-      name: 'Rasatura barba tradizionale',
-      duration: '30 min',
-      price: '33 €',
+      id: 'solo-barba',
+      name: 'Solo barba',
+      price: '7 €',
       category: 'barba',
+      icon: 'beard',
       featured: true,
-    },
-    {
-      id: 'regolazione-barba-espressa',
-      name: 'Regolazione barba espressa',
-      duration: '15 min',
-      price: '25 €',
-      category: 'barba',
-      featured: true,
-    },
-    {
-      id: 'rifinitura-modellatura-barba',
-      name: 'Rifinitura e modellatura barba',
-      duration: '30 min',
-      price: '33 €',
-      category: 'barba',
-    },
-    {
-      id: 'deluxe-trattamento-barba',
-      name: 'Deluxe trattamento barba',
-      duration: '1 h',
-      price: '60 €',
-      category: 'barba',
-      featured: true,
-    },
-    {
-      id: 'colore-barba',
-      name: 'Colore barba',
-      duration: '30 min',
-      price: '30 €',
-      category: 'barba',
     },
 
     // TRATTAMENTI
     {
-      id: 'trattamento-anticaduta',
-      name: 'Trattamento anticaduta',
-      duration: '30 min',
-      price: '20 €',
+      id: 'pulizia-del-viso',
+      name: 'Pulizia del Viso',
+      price: '5 €',
       category: 'trattamenti',
-    },
-    {
-      id: 'trattamento-gold',
-      name: 'Trattamento Gold',
-      duration: '1 h 30 min',
-      price: '120 €',
-      category: 'trattamenti',
+      icon: 'face-cleanser',
       featured: true,
     },
     {
-      id: 'scrub-viso',
-      name: 'Scrub viso',
-      duration: '15 min',
-      price: '20 €',
+      id: 'filo',
+      name: 'Filo',
+      price: '5 €',
       category: 'trattamenti',
+      icon: 'thread',
       featured: true,
     },
     {
-      id: 'epilazione-viso',
-      name: 'Epilazione viso a cera o pinzette',
-      duration: '45 min',
-      price: '35 €',
+      id: 'shampoo',
+      name: 'Shampoo',
+      price: '3 €',
       category: 'trattamenti',
-    },
-    {
-      id: 'trattamento-rinforzante',
-      name: 'Trattamento rinforzante',
-      duration: '30 min',
-      price: '35 €',
-      category: 'trattamenti',
-    },
-    {
-      id: 'trattamento-scrub-scalpo',
-      name: 'Trattamento scrub scalpo',
-      duration: '15 min',
-      price: '20 €',
-      category: 'trattamenti',
-    },
-    {
-      id: 'trattamento-viso',
-      name: 'Trattamento viso',
-      duration: '30 min',
-      price: '30 €',
-      category: 'trattamenti',
-      featured: true,
+      icon: 'shampoo',
     },
   ],
   timeSlots: [
     { id: 'mattina', label: 'Mattina', range: '09:00–13:00' },
-    { id: 'primo-pomeriggio', label: 'Primo Pomeriggio', range: '14:30–17:00' },
-    { id: 'tardo-pomeriggio', label: 'Tardo Pomeriggio', range: '17:00–19:30' },
+    { id: 'pomeriggio', label: 'Pomeriggio', range: '13:00–17:00' },
+    { id: 'sera', label: 'Tardo Pomeriggio / Sera', range: '17:00–21:00' },
   ],
   methodPillars: [
     {
@@ -408,7 +255,7 @@ export const siteConfig: SiteConfig = {
     {
       id: 'look-hero',
       src: asset('images/hero.avif'),
-      alt: 'Atmosfera architettonica e minimalista di Barber Shop',
+      alt: 'Atmosfera architettonica e minimalista di Rocca Barber Caurs',
       caption: 'Spazio & Atmosfera',
       category: 'Salone',
     },
@@ -427,25 +274,25 @@ export const siteConfig: SiteConfig = {
       {
         id: 'rev-1',
         author: 'Lorenzo M.',
-        service: 'Taglio uomo classico',
+        service: 'Taglio classico',
         rating: 5,
-        text: 'Ambiente curato nei minimi dettagli e puntualità impeccabile. Il taglio tiene benissimo la forma anche dopo settimane: si percepisce subito la precisione sartoriale.',
+        text: 'Ambiente curato nei minimi dettagli e puntualità impeccabile. Il taglio tiene benissimo la forma anche dopo settimane: si percepisce subito la precisione.',
         date: '2 settimane fa',
       },
       {
         id: 'rev-2',
         author: 'Matteo R.',
-        service: "Combo taglio uomo + rasatura barba all'italiana",
+        service: 'Taglio + barba',
         rating: 5,
-        text: 'Un vero momento di pausa. Doppia applicazione di panno caldo, prodotti eccellenti e attenzione reale alle proporzioni del viso. Il miglior barbershop provato finora.',
+        text: 'Un vero momento di pausa. Grande attenzione alle proporzioni del viso, mano precisa e comodissimo il fatto che sia aperto tutti i giorni fino alle 21.',
         date: '1 mese fa',
       },
       {
         id: 'rev-3',
         author: 'Federico G.',
-        service: 'Rasatura barba tradizionale',
+        service: 'Solo barba',
         rating: 5,
-        text: 'Consulenza iniziale molto chiara e mano estremamente precisa. Atmosfera rilassata, pulita e senza fretta: si esce davvero soddisfatti.',
+        text: 'Servizio rapido, pulito e curato. Atmosfera rilassata e prezzi onestissimi: si esce davvero soddisfatti.',
         date: '1 mese fa',
       },
     ],

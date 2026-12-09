@@ -1,4 +1,5 @@
 import { siteConfig, type ServiceCategory } from '../config/siteConfig';
+import { ServiceIcon } from './ServiceIcon';
 
 export function ServicesSection() {
   const getByCategory = (category: ServiceCategory) =>
@@ -37,26 +38,31 @@ export function ServicesSection() {
                   {items.map((service) => (
                     <li
                       key={service.id}
-                      className="py-5 flex items-start justify-between gap-4"
+                      className="py-5 flex items-center justify-between gap-4"
                     >
-                      <div className="min-w-0">
-                        <span className="block text-sm sm:text-[15px] font-medium text-[#F4F2ED] leading-snug">
-                          {service.name}
-                        </span>
-
-                        {service.badge && (
-                          <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#9CA3AF]">
-                            <span
-                              aria-hidden="true"
-                              className="w-1.5 h-1.5 rounded-full bg-rose-500/90"
-                            />
-                            {service.badge}
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <ServiceIcon icon={service.icon} />
+                        <div className="min-w-0">
+                          <span className="block text-sm sm:text-[15px] font-medium text-[#F4F2ED] leading-snug">
+                            {service.name}
                           </span>
-                        )}
 
-                        <span className="mt-1 block text-xs text-[#9CA3AF]">
-                          {service.duration}
-                        </span>
+                          {service.badge && (
+                            <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#9CA3AF]">
+                              <span
+                                aria-hidden="true"
+                                className="w-1.5 h-1.5 rounded-full bg-rose-500/90"
+                              />
+                              {service.badge}
+                            </span>
+                          )}
+
+                          {service.duration && (
+                            <span className="mt-1 block text-xs text-[#9CA3AF]">
+                              {service.duration}
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <span className="font-display text-lg sm:text-xl font-medium text-[#C5A065] shrink-0 tabular-nums">
