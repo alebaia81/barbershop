@@ -111,7 +111,7 @@ const dailySlot: OpeningSlot[] = [{ open: '09:00', close: '21:00' }];
 
 export const siteConfig: SiteConfig = {
   brandName: 'ROCCA BARBER Caurs',
-  payoff: 'Barbershop & Grooming · Caorso',
+  payoff: 'Via Roma 10/D · Caorso (PC)',
   bookingMode: 'whatsapp',
   externalBookingUrl: 'https://www.treatwell.it/',
   whatsappNumber: '393888369760',
@@ -202,7 +202,6 @@ export const siteConfig: SiteConfig = {
       price: '5 €',
       category: 'trattamenti',
       icon: 'thread',
-      featured: true,
     },
     {
       id: 'shampoo',
@@ -220,50 +219,50 @@ export const siteConfig: SiteConfig = {
   methodPillars: [
     {
       number: '01.',
-      title: "Consulenza d'Immagine",
+      title: 'Aperti tutti i giorni, 09:00 – 21:00',
       description:
-        'Ogni appuntamento inizia con uno studio mirato dei lineamenti, della struttura del capello e dello stile personale per progettare un risultato coerente e facile da mantenere.',
+        'Orario continuato dal lunedì alla domenica, senza giorni di chiusura. Comodo per passare in pausa pranzo, dopo lavoro o nel weekend.',
     },
     {
       number: '02.',
-      title: 'Precisione Sartoriale',
+      title: 'Prezzi chiari, zero sorprese',
       description:
-        'Tecniche di taglio geometriche, forbice su misura e sfumature calibrate al millimetro. Nessuna fretta: ogni servizio rispetta il tempo necessario per un dettaglio impeccabile.',
+        'Taglio classico, barba, taglio bambini, filo e pulizia del viso con listino trasparente e qualità costante ad ogni appuntamento.',
     },
     {
       number: '03.',
-      title: 'Rituali & Prodotti Selezionati',
+      title: 'Nel centro di Caorso',
       description:
-        'Panni caldi agli oli essenziali, formulazioni botaniche e strumenti sterilizzati per trasformare il grooming in un momento autentico di cura e decompressione.',
+        'Ci trovi in Via Roma 10/D, a pochi passi dalla Rocca. Accoglienza diretta, locale curato e prenotazione veloce anche su WhatsApp.',
     },
   ],
   lookbook: [
     {
       id: 'look-cut',
       src: asset('images/cut.avif'),
-      alt: 'Taglio sartoriale maschile eseguito con precisione in salone',
-      caption: 'Taglio Sartoriale & Texture',
+      alt: 'Taglio classico maschile eseguito da Rocca Barber Caurs',
+      caption: 'Taglio classico',
       category: 'Capelli',
     },
     {
       id: 'look-beard',
       src: asset('images/beard.avif'),
-      alt: 'Rituale barba tradizionale con rifinitura di precisione',
-      caption: 'Rituale Barba & Contorni',
+      alt: 'Rifinitura barba eseguita da Rocca Barber Caurs',
+      caption: 'Rifinitura barba',
       category: 'Barba',
     },
     {
       id: 'look-hero',
       src: asset('images/hero.avif'),
-      alt: 'Atmosfera architettonica e minimalista di Rocca Barber Caurs',
-      caption: 'Spazio & Atmosfera',
-      category: 'Salone',
+      alt: 'Interno del barbershop Rocca Barber Caurs',
+      caption: 'Il salone',
+      category: 'Caorso',
     },
     {
       id: 'look-tools',
       src: asset('images/tools.avif'),
-      alt: 'Strumenti sartoriali da barbiere in acciaio e bronzo',
-      caption: 'Strumenti & Dettaglio',
+      alt: 'Strumenti da barbiere di Rocca Barber Caurs',
+      caption: 'Cura dei dettagli',
       category: 'Strumenti',
     },
   ],
@@ -273,26 +272,26 @@ export const siteConfig: SiteConfig = {
     items: [
       {
         id: 'rev-1',
-        author: 'Lorenzo M.',
+        author: 'Andrea B.',
         service: 'Taglio classico',
         rating: 5,
-        text: 'Ambiente curato nei minimi dettagli e puntualità impeccabile. Il taglio tiene benissimo la forma anche dopo settimane: si percepisce subito la precisione.',
+        text: 'Veloci, precisi e sempre aperti. Taglio da 10 euro fatto davvero bene.',
         date: '2 settimane fa',
       },
       {
         id: 'rev-2',
-        author: 'Matteo R.',
+        author: 'Davide C.',
         service: 'Taglio + barba',
         rating: 5,
-        text: 'Un vero momento di pausa. Grande attenzione alle proporzioni del viso, mano precisa e comodissimo il fatto che sia aperto tutti i giorni fino alle 21.',
+        text: "Comodissimo l'orario continuato fino alle 21, ci passo spesso dopo lavoro. Barba rifinita benissimo e locale sempre pulito.",
         date: '1 mese fa',
       },
       {
         id: 'rev-3',
-        author: 'Federico G.',
-        service: 'Solo barba',
+        author: 'Stefano P.',
+        service: 'Taglio Bambini',
         rating: 5,
-        text: 'Servizio rapido, pulito e curato. Atmosfera rilassata e prezzi onestissimi: si esce davvero soddisfatti.',
+        text: 'Ci porto anche mio figlio: tanta pazienza, ottimo risultato e prezzi onesti.',
         date: '1 mese fa',
       },
     ],

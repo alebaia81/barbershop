@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { siteConfig } from './config/siteConfig';
 import { Navbar, type AppRoute } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ReviewsSection } from './components/ReviewsSection';
@@ -25,9 +24,6 @@ function getRouteFromLocation(): AppRoute {
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() => getRouteFromLocation());
   const [pendingScrollId, setPendingScrollId] = useState<string | null>(null);
-  const [selectedServiceId, setSelectedServiceId] = useState<string>(
-    siteConfig.services[0].id
-  );
 
   useEffect(() => {
     const handlePopState = () => {
@@ -83,10 +79,7 @@ export function App() {
             />
             <MethodSection />
             <LookbookSection />
-            <BookingSection
-              selectedServiceId={selectedServiceId}
-              onChangeService={setSelectedServiceId}
-            />
+            <BookingSection />
           </>
         )}
       </main>

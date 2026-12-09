@@ -39,10 +39,10 @@ export function LookbookSection() {
     <section
       id="galleria"
       aria-labelledby="galleria-heading"
-      className="py-24 sm:py-28 border-t border-[#26262C]"
+      className="py-16 sm:py-24 lg:py-28 border-t border-[#26262C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A065] mb-3">
             Galleria
           </p>
@@ -50,12 +50,12 @@ export function LookbookSection() {
             id="galleria-heading"
             className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F4F2ED]"
           >
-            Dettagli &amp; Atmosfera
+            Il nostro lavoro
           </h2>
         </div>
 
-        {/* 4-image Architectural Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 2-col Mobile / 4-col Desktop Photo Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {items.map((item, index) => (
             <button
               key={item.id}

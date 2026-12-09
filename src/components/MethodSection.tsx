@@ -5,10 +5,10 @@ export function MethodSection() {
     <section
       id="chi-siamo"
       aria-labelledby="chi-siamo-heading"
-      className="py-24 sm:py-28 border-t border-[#26262C]"
+      className="py-16 sm:py-24 lg:py-28 border-t border-[#26262C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Asymmetric Image Column */}
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-sm border border-[#26262C] bg-[#16161A]">
@@ -16,7 +16,7 @@ export function MethodSection() {
                 src={siteConfig.media.methodImage}
                 alt="Strumenti sartoriali selezionati utilizzati in Rocca Barber Caurs"
                 loading="lazy"
-                className="w-full aspect-[4/5] object-cover"
+                className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] object-cover"
               />
             </div>
           </div>
@@ -30,7 +30,7 @@ export function MethodSection() {
               id="chi-siamo-heading"
               className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F4F2ED]"
             >
-              Disciplina artigianale, estetica essenziale.
+              Taglio preciso, orari comodi e prezzi onesti.
             </h2>
 
             <ol className="mt-10 divide-y divide-[#26262C] border-t border-b border-[#26262C]">

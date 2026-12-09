@@ -1,80 +1,63 @@
-import { siteConfig, type ServiceCategory } from '../config/siteConfig';
+import { siteConfig } from '../config/siteConfig';
 import { ServiceIcon } from './ServiceIcon';
 
 export function ServicesSection() {
-  const getByCategory = (category: ServiceCategory) =>
-    siteConfig.services.filter((service) => service.category === category);
-
   return (
     <section
       id="servizi"
       aria-labelledby="servizi-heading"
       className="py-10 sm:py-14 pb-24 sm:pb-28"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="mb-14">
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
+        <div className="mb-12 pb-8 border-b border-[#C5A065]/30">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A065] mb-3">
-            Listino Completo
+            {siteConfig.brandName}
           </p>
           <h1
             id="servizi-heading"
             className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#F4F2ED]"
           >
-            Servizi &amp; Trattamenti
+            Listino Prezzi
           </h1>
+          <p className="mt-3 text-sm text-[#9CA3AF]">
+            Tutti i servizi disponibili in salone — {siteConfig.address.full}.
+          </p>
         </div>
 
-        {/* 3-Column Editorial Menu */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-12 gap-y-16 items-start">
-          {siteConfig.serviceCategories.map((category) => {
-            const items = getByCategory(category.id);
-            return (
-              <div key={category.id}>
-                <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F2ED] pb-4 border-b border-[#C5A065]/30">
-                  {category.label}
-                </h2>
-
-                <ul className="divide-y divide-[#C5A065]/15">
-                  {items.map((service) => (
-                    <li
-                      key={service.id}
-                      className="py-5 flex items-center justify-between gap-4"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <ServiceIcon icon={service.icon} />
-                        <div className="min-w-0">
-                          <span className="block text-sm sm:text-[15px] font-medium text-[#F4F2ED] leading-snug">
-                            {service.name}
-                          </span>
-
-                          {service.badge && (
-                            <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#9CA3AF]">
-                              <span
-                                aria-hidden="true"
-                                className="w-1.5 h-1.5 rounded-full bg-rose-500/90"
-                              />
-                              {service.badge}
-                            </span>
-                          )}
-
-                          {service.duration && (
-                            <span className="mt-1 block text-xs text-[#9CA3AF]">
-                              {service.duration}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <span className="font-display text-lg sm:text-xl font-medium text-[#C5A065] shrink-0 tabular-nums">
-                        {service.price}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+        {/* Clean Single-Column Menu matching the shop's real price list */}
+        <ul className="divide-y divide-[#C5A065]/20 border-b border-[#C5A065]/20">
+          {siteConfig.services.map((service) => (
+            <li
+              key={service.id}
+              className="py-5 sm:py-6 flex items-center justify-between gap-4"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <ServiceIcon
+                  icon={service.icon}
+                  className="w-7 h-7 text-[#C5A065] shrink-0"
+                />
+                <div className="min-w-0">
+                  <span className="block font-display text-base sm:text-lg font-medium text-[#F4F2ED] leading-snug">
+                    {service.name}
+                  </span>
+                  {service.duration && (
+                    <span className="mt-0.5 block text-xs text-[#9CA3AF]">
+                      {service.duration}
+                    </span>
+                  )}
+                </div>
               </div>
-            );
-          })}
-        </div>
+
+              <span className="font-display text-xl sm:text-2xl font-medium text-[#C5A065] shrink-0 tabular-nums">
+                {service.price}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-8 text-xs sm:text-sm text-[#9CA3AF]">
+          Aperto tutti i giorni <span className="text-[#F4F2ED]">09:00 – 21:00</span> · Orario continuato, non chiudiamo mai.
+        </p>
       </div>
     </section>
   );

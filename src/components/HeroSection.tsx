@@ -26,7 +26,7 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
     <section
       id="top"
       aria-label="Presentazione"
-      className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-20 md:py-28 overflow-hidden"
+      className="relative min-h-[100svh] flex items-end md:items-center pt-28 pb-24 md:py-28 overflow-hidden"
     >
       {/* Background Video */}
       <video
@@ -75,13 +75,13 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
           </p>
 
           {/* Editorial Headline */}
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.05] tracking-[-0.02em] text-[#F4F2ED]">
-            Architettura del taglio. Rituale contemporaneo.
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[4rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#F4F2ED]">
+            Il tuo barbiere a Caorso, aperto tutti i giorni.
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#9CA3AF] max-w-xl">
-            Precisione sartoriale, consulenza d&apos;immagine e cura autentica per capelli e barba in uno spazio essenziale e riservato.
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#F4F2ED]/80 max-w-xl">
+            Taglio classico, barba, taglio bambini, pulizia del viso e filo. Orario continuato dalle 09:00 alle 21:00, dal lunedì alla domenica.
           </p>
 
           {/* Dual CTA */}
@@ -104,7 +104,7 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
               }}
               className="inline-flex items-center justify-center gap-2 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A]/80 text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
             >
-              Esplora Listino
+              Vedi il Listino
               <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>

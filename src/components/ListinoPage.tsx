@@ -8,7 +8,7 @@ interface ListinoPageProps {
 export function ListinoPage({ onBackHome }: ListinoPageProps) {
   return (
     <div className="pt-28">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <a
           href="/"
           onClick={(e) => {

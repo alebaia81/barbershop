@@ -33,15 +33,15 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, 'home', 'top')}
-          className="inline-flex items-center gap-3 font-display text-sm sm:text-base font-semibold tracking-[0.22em] text-[#F4F2ED] uppercase hover:text-[#C5A065] transition-colors"
+          className="inline-flex items-center gap-2.5 sm:gap-3 min-w-0 font-display text-xs sm:text-base font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-[#F4F2ED] uppercase hover:text-[#C5A065] transition-colors"
         >
           <img
             src={siteConfig.media.logo}
             alt=""
             aria-hidden="true"
-            className="h-[38px] w-auto object-contain brightness-0 invert opacity-95 shrink-0"
+            className="h-8 sm:h-[38px] w-auto object-contain brightness-0 invert opacity-95 shrink-0"
           />
-          <span>{siteConfig.brandName}</span>
+          <span className="truncate">{siteConfig.brandName}</span>
         </a>
 
         {/* Desktop links */}

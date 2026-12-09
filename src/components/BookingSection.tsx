@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Calendar, Check, Copy, ExternalLink, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { ServiceIcon } from './ServiceIcon';
 
 type DayOption = 'Oggi' | 'Domani' | 'Questo Sabato' | 'Data specifica';
 
@@ -18,15 +19,15 @@ function formatItalianDate(isoDate: string): string {
   return `${day}/${month}/${year}`;
 }
 
-interface BookingSectionProps {
-  selectedServiceId: string;
-  onChangeService: (serviceId: string) => void;
+function parsePriceValue(priceStr: string): number {
+  const numeric = Number(priceStr.replace(/[^0-9.,]/g, '').replace(',', '.'));
+  return Number.isFinite(numeric) ? numeric : 0;
 }
 
-export function BookingSection({
-  selectedServiceId,
-  onChangeService,
-}: BookingSectionProps) {
+export function BookingSection() {
+  const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([
+    siteConfig.services[0].id,
+  ]);
   const [dayOption, setDayOption] = useState<DayOption>('Oggi');
   const [customDate, setCustomDate] = useState<string>('');
   const [timeSlotId, setTimeSlotId] = useState<string>(siteConfig.timeSlots[0].id);
@@ -34,11 +35,32 @@ export function BookingSection({
   const [notes, setNotes] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
 
-  const selectedService = useMemo(
+  const toggleService = (serviceId: string) => {
+    setSelectedServiceIds((prev) => {
+      if (prev.includes(serviceId)) {
+        // Keep at least one service selected
+        if (prev.length === 1) return prev;
+        return prev.filter((id) => id !== serviceId);
+      }
+      return [...prev, serviceId];
+    });
+  };
+
+  const selectedServices = useMemo(
     () =>
-      siteConfig.services.find((s) => s.id === selectedServiceId) ??
-      siteConfig.services[0],
-    [selectedServiceId]
+      siteConfig.services.filter((service) =>
+        selectedServiceIds.includes(service.id)
+      ),
+    [selectedServiceIds]
+  );
+
+  const totalPrice = useMemo(
+    () =>
+      selectedServices.reduce(
+        (sum, service) => sum + parsePriceValue(service.price),
+        0
+      ),
+    [selectedServices]
   );
 
   const selectedTimeSlot = useMemo(
@@ -56,16 +78,23 @@ export function BookingSection({
         : dayOption;
 
   const formattedMessage = useMemo(() => {
-    const serviceDetail = selectedService.duration
-      ? `${selectedService.duration} · ${selectedService.price}`
-      : selectedService.price;
+    const servicesText = selectedServices
+      .map((s) => `${s.name} (${s.price})`)
+      .join(' + ');
 
     const lines = [
       `Ciao ${siteConfig.brandName}, vorrei prenotare un appuntamento:`,
-      `• Servizio: ${selectedService.name} (${serviceDetail})`,
-      `• Giorno preferito: ${resolvedDay}`,
-      `• Fascia oraria: ${selectedTimeSlot.label} (${selectedTimeSlot.range})`,
+      `• ${selectedServices.length > 1 ? 'Servizi' : 'Servizio'}: ${servicesText}`,
     ];
+
+    if (selectedServices.length > 1) {
+      lines.push(`• Totale indicativo: ${totalPrice} €`);
+    }
+
+    lines.push(
+      `• Giorno preferito: ${resolvedDay}`,
+      `• Fascia oraria: ${selectedTimeSlot.label} (${selectedTimeSlot.range})`
+    );
 
     if (customerName.trim()) {
       lines.push(`• Nome: ${customerName.trim()}`);
@@ -77,7 +106,7 @@ export function BookingSection({
 
     lines.push('Grazie!');
     return lines.join('\n');
-  }, [selectedService, resolvedDay, selectedTimeSlot, customerName, notes]);
+  }, [selectedServices, totalPrice, resolvedDay, selectedTimeSlot, customerName, notes]);
 
   const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
     formattedMessage
@@ -89,7 +118,6 @@ export function BookingSection({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback for older browsers
       const textarea = document.createElement('textarea');
       textarea.value = formattedMessage;
       textarea.setAttribute('readonly', '');
@@ -110,7 +138,7 @@ export function BookingSection({
     <section
       id="prenota"
       aria-labelledby="prenota-heading"
-      className="py-24 sm:py-28 border-t border-[#26262C]"
+      className="py-16 sm:py-24 lg:py-28 border-t border-[#26262C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-12">
@@ -128,7 +156,7 @@ export function BookingSection({
           <p className="mt-3 text-sm sm:text-base text-[#9CA3AF]">
             {siteConfig.bookingMode === 'external'
               ? 'Accedi al calendario online per scegliere servizio, giorno e orario in tempo reale.'
-              : 'Nessuna registrazione richiesta. Seleziona servizio, giorno e fascia oraria per inviare subito la richiesta.'}
+              : 'Nessuna registrazione richiesta. Puoi scegliere uno o più servizi, il giorno e la fascia oraria.'}
           </p>
         </div>
 
@@ -156,54 +184,72 @@ export function BookingSection({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Interactive Form */}
             <div className="lg:col-span-7 space-y-8 p-6 sm:p-8 bg-[#16161A] border border-[#26262C] rounded-sm">
-              {/* 1. Service Selection */}
-              <div>
-                <label
-                  htmlFor="booking-service"
-                  className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#C5A065] mb-3"
-                >
-                  1. Seleziona Servizio
-                </label>
-                <select
-                  id="booking-service"
-                  value={selectedService.id}
-                  onChange={(e) => onChangeService(e.target.value)}
-                  className="w-full px-4 py-3.5 text-sm bg-[#0D0D0F] border border-[#26262C] focus:border-[#C5A065] rounded-sm text-[#F4F2ED] cursor-pointer"
-                >
-                  {siteConfig.serviceCategories.map((category) => (
-                    <optgroup key={category.id} label={category.label}>
-                      {siteConfig.services
-                        .filter((s) => s.category === category.id)
-                        .map((service) => (
-                          <option key={service.id} value={service.id}>
-                            {service.name} —{' '}
-                            {service.duration
-                              ? `${service.duration} · ${service.price}`
-                              : service.price}
-                          </option>
-                        ))}
-                    </optgroup>
-                  ))}
-                </select>
-                <p className="mt-2 text-xs text-[#9CA3AF]">
-                  Selezionato:{' '}
-                  <span className="text-[#F4F2ED] font-medium">
-                    {selectedService.name}
+              {/* 1. Multi-Service Selection */}
+              <fieldset>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3.5">
+                  <legend className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C5A065]">
+                    1. Scegli uno o più servizi
+                  </legend>
+                  <span className="text-xs text-[#9CA3AF]">
+                    Totale:{' '}
+                    <strong className="font-display text-sm text-[#C5A065] tabular-nums">
+                      {totalPrice} €
+                    </strong>
                   </span>
-                  {selectedService.duration ? ` · ${selectedService.duration}` : ''}{' '}
-                  ·{' '}
-                  <span className="text-[#C5A065] font-semibold">
-                    {selectedService.price}
-                  </span>
-                </p>
-              </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {siteConfig.services.map((service) => {
+                    const isSelected = selectedServiceIds.includes(service.id);
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => toggleService(service.id)}
+                        aria-pressed={isSelected}
+                        className={`text-left p-3.5 rounded-sm border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                          isSelected
+                            ? 'bg-[#0D0D0F] border-[#C5A065] text-[#F4F2ED]'
+                            : 'bg-[#0D0D0F]/50 border-[#26262C] text-[#9CA3AF] hover:border-[#C5A065]/40 hover:text-[#F4F2ED]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <ServiceIcon
+                            icon={service.icon}
+                            className="w-5 h-5 text-[#C5A065] shrink-0"
+                          />
+                          <span className="font-display text-sm font-medium text-[#F4F2ED] leading-snug">
+                            {service.name}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="font-display text-sm font-semibold text-[#C5A065] tabular-nums">
+                            {service.price}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`w-4 h-4 rounded-sm border flex items-center justify-center transition-colors ${
+                              isSelected
+                                ? 'bg-[#C5A065] border-[#C5A065] text-[#0D0D0F]'
+                                : 'border-[#26262C]'
+                            }`}
+                          >
+                            {isSelected && <Check className="w-3 h-3 stroke-[2.5]" />}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               {/* 2. Day Preference */}
               <fieldset>
                 <legend className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C5A065] mb-3.5">
                   2. Preferenza Giorno
                 </legend>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
                   {dayOptions.map((option) => {
                     const isSelected = dayOption === option;
                     return (
@@ -327,7 +373,7 @@ export function BookingSection({
                 Riepilogo Messaggio
               </p>
 
-              <pre className="mt-4 p-4 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap font-sans bg-[#0D0D0F] border border-[#26262C] rounded-sm text-[#F4F2ED]">
+              <pre className="mt-4 p-4 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words overflow-x-auto font-sans bg-[#0D0D0F] border border-[#26262C] rounded-sm text-[#F4F2ED]">
                 {formattedMessage}
               </pre>
 

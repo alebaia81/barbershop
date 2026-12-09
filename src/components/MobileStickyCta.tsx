@@ -9,7 +9,7 @@ export function MobileStickyCta({ onGoToBooking }: MobileStickyCtaProps) {
   const isExternal = siteConfig.bookingMode === 'external';
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-[#0D0D0F]/90 backdrop-blur-md border-t border-[#26262C]">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[#0D0D0F]/92 backdrop-blur-md border-t border-[#26262C]">
       {isExternal ? (
         <a
           href={siteConfig.externalBookingUrl}

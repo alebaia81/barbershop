@@ -25,22 +25,22 @@ export function FooterSection() {
     <footer
       id="contatti"
       aria-labelledby="contatti-heading"
-      className="border-t border-[#26262C] bg-[#0D0D0F] pt-20 pb-28 md:pb-14"
+      className="border-t border-[#26262C] bg-[#0D0D0F] pt-16 sm:pt-20 pb-28 md:pb-14"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#26262C]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 pb-12 sm:pb-14 border-b border-[#26262C]">
           {/* Brand & Social */}
           <div className="md:col-span-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-3">
               <img
                 src={siteConfig.media.logo}
                 alt=""
                 aria-hidden="true"
-                className="h-[44px] w-auto object-contain brightness-0 invert opacity-95 shrink-0"
+                className="h-10 sm:h-[44px] w-auto object-contain brightness-0 invert opacity-95 shrink-0"
               />
               <h2
                 id="contatti-heading"
-                className="font-display text-lg font-semibold tracking-[0.22em] text-[#F4F2ED] uppercase"
+                className="font-display text-base sm:text-lg font-semibold tracking-[0.16em] sm:tracking-[0.22em] text-[#F4F2ED] uppercase"
               >
                 {siteConfig.brandName}
               </h2>

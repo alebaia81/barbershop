@@ -8,7 +8,7 @@ export function ReviewsSection() {
     <section
       id="recensioni"
       aria-labelledby="recensioni-heading"
-      className="py-24 sm:py-28 border-t border-[#26262C]"
+      className="py-16 sm:py-24 lg:py-28 border-t border-[#26262C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -49,8 +49,8 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        {/* 3-Column Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Responsive Reviews Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {items.map((review) => (
             <article
               key={review.id}
