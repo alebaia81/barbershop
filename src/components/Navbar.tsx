@@ -42,9 +42,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <span className="truncate">{siteConfig.brandName}</span>
         </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-7">
+        {/* Desktop links (lg+ so tablet portrait never crowds) */}
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+          <ul className="flex items-center gap-6 xl:gap-7">
             <li>
               <a
                 href="/listino"
@@ -109,24 +109,24 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile menu toggle */}
+        {/* Mobile & Tablet menu toggle */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav"
           aria-label={mobileMenuOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione'}
-          className="md:hidden inline-flex items-center justify-center p-2 text-[#F4F2ED] hover:text-[#C5A065] transition-colors"
+          className="lg:hidden inline-flex items-center justify-center p-2 text-[#F4F2ED] hover:text-[#C5A065] transition-colors"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
         </button>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile & Tablet drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav"
-          className="md:hidden bg-[#0D0D0F]/95 backdrop-blur-md border-b border-[#26262C] px-5 py-5"
+          className="lg:hidden bg-[#0D0D0F]/95 backdrop-blur-md border-b border-[#26262C] px-5 py-5"
         >
           <ul className="flex flex-col gap-4">
             <li>
@@ -175,9 +175,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             <a
               href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] bg-[#16161A] text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065] hover:text-[#C5A065] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] whitespace-nowrap bg-[#16161A] text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065] hover:text-[#C5A065] transition-colors rounded-sm"
             >
-              <Phone className="w-3.5 h-3.5 text-[#C5A065]" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5 text-[#C5A065] shrink-0" aria-hidden="true" />
               Chiama Ora
             </a>
 
@@ -186,9 +186,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] whitespace-nowrap bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
             >
-              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Come Arrivare
             </a>
           </div>

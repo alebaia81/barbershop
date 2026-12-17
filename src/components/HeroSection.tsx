@@ -89,15 +89,15 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
                 e.preventDefault();
                 onOpenListino();
               }}
-              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-4 py-3.5 md:px-7 md:py-4 text-xs font-semibold uppercase tracking-[0.12em] md:tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-3 py-3.5 md:px-7 md:py-4 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] md:tracking-[0.14em] whitespace-nowrap bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
             >
               Vedi il Listino
-              <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <ArrowDownRight className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" aria-hidden="true" />
             </a>
 
             <a
               href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
-              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-4 py-3.5 md:px-6 md:py-4 text-xs font-semibold uppercase tracking-[0.12em] md:tracking-[0.14em] bg-[#16161A]/80 backdrop-blur-sm text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-3 py-3.5 md:px-6 md:py-4 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] md:tracking-[0.14em] whitespace-nowrap bg-[#16161A]/80 backdrop-blur-sm text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
             >
               <Phone className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#C5A065] shrink-0" aria-hidden="true" />
               Chiama Ora

@@ -28,9 +28,9 @@ export function FooterSection() {
       className="border-t border-[#26262C] bg-[#0D0D0F] pt-16 sm:pt-20 pb-14"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 pb-12 sm:pb-14 border-b border-[#26262C]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14 border-b border-[#26262C]">
           {/* Brand & Social */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-2 lg:col-span-4">
             <div className="flex items-center gap-3">
               <img
                 src={siteConfig.media.logo}
@@ -79,7 +79,7 @@ export function FooterSection() {
           </div>
 
           {/* Weekly Hours */}
-          <div className="md:col-span-4">
+          <div className="lg:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065] mb-4">
               Orari di Apertura
             </h3>
@@ -87,7 +87,7 @@ export function FooterSection() {
               {siteConfig.hoursSummary.map((row) => (
                 <div
                   key={row.days}
-                  className="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-[#26262C]/70 last:border-b-0"
+                  className="flex flex-col xl:flex-row xl:justify-between gap-1 pb-2.5 border-b border-[#26262C]/70 last:border-b-0"
                 >
                   <dt className="font-medium text-[#F4F2ED]">{row.days}</dt>
                   <dd
@@ -103,7 +103,7 @@ export function FooterSection() {
           </div>
 
           {/* Location & Maps */}
-          <div className="md:col-span-4">
+          <div className="lg:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A065] mb-4">
               Dove Siamo
             </h3>
