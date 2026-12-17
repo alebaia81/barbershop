@@ -6,9 +6,7 @@ import { FeaturedServicesSection } from './components/FeaturedServicesSection';
 import { ListinoPage } from './components/ListinoPage';
 import { MethodSection } from './components/MethodSection';
 import { LookbookSection } from './components/LookbookSection';
-import { BookingSection } from './components/BookingSection';
 import { FooterSection } from './components/FooterSection';
-import { MobileStickyCta } from './components/MobileStickyCta';
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
@@ -79,12 +77,10 @@ export function App() {
             />
             <MethodSection />
             <LookbookSection />
-            <BookingSection />
           </>
         )}
       </main>
       <FooterSection />
-      <MobileStickyCta onGoToBooking={() => navigate('home', 'prenota')} />
     </div>
   );
 }

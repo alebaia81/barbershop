@@ -1,5 +1,3 @@
-export type BookingMode = 'whatsapp' | 'external';
-
 export type ServiceCategory = 'capelli' | 'barba' | 'trattamenti';
 
 export type ServiceIconType =
@@ -59,9 +57,6 @@ export interface ReviewItem {
 export interface SiteConfig {
   brandName: string;
   payoff: string;
-  bookingMode: BookingMode;
-  externalBookingUrl: string;
-  whatsappNumber: string;
   phoneDisplay: string;
   address: {
     street: string;
@@ -70,8 +65,8 @@ export interface SiteConfig {
     googleMapsUrl: string;
   };
   social: {
-    instagram: string;
-    tiktok: string;
+    instagram?: string;
+    tiktok?: string;
   };
   media: {
     logo: string;
@@ -85,16 +80,7 @@ export interface SiteConfig {
     hours: string;
     closed?: boolean;
   }[];
-  serviceCategories: {
-    id: ServiceCategory;
-    label: string;
-  }[];
   services: ServiceItem[];
-  timeSlots: {
-    id: string;
-    label: string;
-    range: string;
-  }[];
   methodPillars: MethodPillar[];
   lookbook: LookbookItem[];
   reviews: {
@@ -112,9 +98,6 @@ const dailySlot: OpeningSlot[] = [{ open: '09:00', close: '21:00' }];
 export const siteConfig: SiteConfig = {
   brandName: 'ROCCA BARBER Caurs',
   payoff: 'Via Roma 10/D · Caorso (PC)',
-  bookingMode: 'whatsapp',
-  externalBookingUrl: 'https://www.treatwell.it/',
-  whatsappNumber: '393888369760',
   phoneDisplay: '+39 388 836 9760',
   address: {
     street: 'Via Roma 10/D',
@@ -145,11 +128,6 @@ export const siteConfig: SiteConfig = {
   hoursSummary: [
     { days: 'Lunedì – Domenica', hours: '09:00 – 21:00' },
     { days: 'Aperto tutti i giorni', hours: 'Non chiudiamo mai' },
-  ],
-  serviceCategories: [
-    { id: 'capelli', label: 'Capelli' },
-    { id: 'barba', label: 'Barba' },
-    { id: 'trattamenti', label: 'Trattamenti' },
   ],
   services: [
     // CAPELLI
@@ -211,11 +189,6 @@ export const siteConfig: SiteConfig = {
       icon: 'shampoo',
     },
   ],
-  timeSlots: [
-    { id: 'mattina', label: 'Mattina', range: '09:00–13:00' },
-    { id: 'pomeriggio', label: 'Pomeriggio', range: '13:00–17:00' },
-    { id: 'sera', label: 'Tardo Pomeriggio / Sera', range: '17:00–21:00' },
-  ],
   methodPillars: [
     {
       number: '01.',
@@ -227,13 +200,13 @@ export const siteConfig: SiteConfig = {
       number: '02.',
       title: 'Prezzi chiari, zero sorprese',
       description:
-        'Taglio classico, barba, taglio bambini, filo e pulizia del viso con listino trasparente e qualità costante ad ogni appuntamento.',
+        'Taglio classico, barba, taglio bambini, filo e pulizia del viso con listino trasparente e qualità costante ad ogni visita.',
     },
     {
       number: '03.',
       title: 'Nel centro di Caorso',
       description:
-        'Ci trovi in Via Roma 10/D, a pochi passi dalla Rocca. Accoglienza diretta, locale curato e prenotazione veloce anche su WhatsApp.',
+        'Ci trovi in Via Roma 10/D, a pochi passi dalla Rocca. Accoglienza diretta, locale curato e ingresso senza appuntamento.',
     },
   ],
   lookbook: [

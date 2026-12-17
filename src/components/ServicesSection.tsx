@@ -1,3 +1,4 @@
+import { MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { ServiceIcon } from './ServiceIcon';
 
@@ -55,9 +56,31 @@ export function ServicesSection() {
           ))}
         </ul>
 
-        <p className="mt-8 text-xs sm:text-sm text-[#9CA3AF]">
-          Aperto tutti i giorni <span className="text-[#F4F2ED]">09:00 – 21:00</span> · Orario continuato, non chiudiamo mai.
-        </p>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <p className="text-xs sm:text-sm text-[#9CA3AF]">
+            Aperto tutti i giorni <span className="text-[#F4F2ED]">09:00 – 21:00</span> · Ingresso senza appuntamento.
+          </p>
+
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            <a
+              href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+            >
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              Chiama Ora
+            </a>
+
+            <a
+              href={siteConfig.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A] text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065] hover:text-[#C5A065] transition-colors rounded-sm"
+            >
+              <MapPin className="w-3.5 h-3.5 text-[#C5A065]" aria-hidden="true" />
+              Come Arrivare
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

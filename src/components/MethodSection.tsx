@@ -1,3 +1,4 @@
+import { MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 export function MethodSection() {
@@ -53,6 +54,26 @@ export function MethodSection() {
                 </li>
               ))}
             </ol>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                Chiama Ora
+              </a>
+
+              <a
+                href={siteConfig.address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A] text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065] hover:text-[#C5A065] transition-colors rounded-sm"
+              >
+                <MapPin className="w-4 h-4 text-[#C5A065]" aria-hidden="true" />
+                Come Arrivare
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, MessageCircle } from 'lucide-react';
+import { ArrowDownRight, MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { getOpeningStatus, type OpeningStatus } from '../utils/openingHours';
 
@@ -19,14 +19,11 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
     return () => window.clearInterval(interval);
   }, []);
 
-  const isExternal = siteConfig.bookingMode === 'external';
-  const primaryHref = isExternal ? siteConfig.externalBookingUrl : '#prenota';
-
   return (
     <section
       id="top"
       aria-label="Presentazione"
-      className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-24 md:py-28 overflow-hidden"
+      className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-12 md:py-28 overflow-hidden"
     >
       {/* Background Video */}
       <video
@@ -81,31 +78,39 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
 
           {/* Subtitle (desktop only so the background video stays clearly visible on mobile) */}
           <p className="hidden md:block mt-6 text-base sm:text-lg leading-relaxed text-[#F4F2ED]/80 max-w-xl">
-            Taglio classico, barba, taglio bambini, pulizia del viso e filo. Orario continuato dalle 09:00 alle 21:00, dal lunedì alla domenica.
+            Taglio classico, barba, taglio bambini, pulizia del viso e filo. Orario continuato dalle 09:00 alle 21:00, dal lunedì alla domenica, senza appuntamento.
           </p>
 
-          {/* Dual CTA (on mobile WhatsApp CTA lives in the sticky bar to avoid duplicate buttons) */}
-          <div className="mt-5 md:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <a
-              href={primaryHref}
-              target={isExternal ? '_blank' : undefined}
-              rel={isExternal ? 'noopener noreferrer' : undefined}
-              className="hidden md:inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              {isExternal ? 'Prenota Online' : 'Prenota su WhatsApp'}
-            </a>
-
+          {/* CTA */}
+          <div className="mt-5 md:mt-9 grid grid-cols-2 gap-2.5 md:flex md:flex-wrap md:items-center md:gap-3">
             <a
               href="/listino"
               onClick={(e) => {
                 e.preventDefault();
                 onOpenListino();
               }}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 md:px-7 md:py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A]/75 backdrop-blur-sm text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-4 py-3.5 md:px-7 md:py-4 text-xs font-semibold uppercase tracking-[0.12em] md:tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
             >
               Vedi il Listino
-              <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+
+            <a
+              href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
+              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-4 py-3.5 md:px-6 md:py-4 text-xs font-semibold uppercase tracking-[0.12em] md:tracking-[0.14em] bg-[#16161A]/80 backdrop-blur-sm text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
+            >
+              <Phone className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#C5A065] shrink-0" aria-hidden="true" />
+              Chiama Ora
+            </a>
+
+            <a
+              href={siteConfig.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A]/75 backdrop-blur-sm text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065]/60 hover:text-[#C5A065] transition-colors rounded-sm"
+            >
+              <MapPin className="w-4 h-4 text-[#C5A065]" aria-hidden="true" />
+              Come Arrivare
             </a>
           </div>
         </div>

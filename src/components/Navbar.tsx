@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { MapPin, Menu, Phone, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 export type AppRoute = 'home' | 'listino';
@@ -11,8 +11,6 @@ interface NavbarProps {
 
 export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const isExternal = siteConfig.bookingMode === 'external';
 
   const handleLinkClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
@@ -90,24 +88,25 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </li>
           </ul>
 
-          {isExternal ? (
+          <div className="flex items-center gap-2.5">
             <a
-              href={siteConfig.externalBookingUrl}
+              href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#16161A] text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065] hover:text-[#C5A065] transition-colors rounded-sm"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#C5A065]" aria-hidden="true" />
+              Chiama Ora
+            </a>
+
+            <a
+              href={siteConfig.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
             >
-              Prenota Ora
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              Come Arrivare
             </a>
-          ) : (
-            <a
-              href="/#prenota"
-              onClick={(e) => handleLinkClick(e, 'home', 'prenota')}
-              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
-            >
-              Prenota Ora
-            </a>
-          )}
+          </div>
         </div>
 
         {/* Mobile menu toggle */}
@@ -172,25 +171,27 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               </a>
             </li>
           </ul>
-          {isExternal ? (
+          <div className="mt-5 grid grid-cols-2 gap-2.5">
             <a
-              href={siteConfig.externalBookingUrl}
+              href={`tel:${siteConfig.phoneDisplay.replace(/\s+/g, '')}`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] bg-[#16161A] text-[#F4F2ED] border border-[#26262C] hover:border-[#C5A065] hover:text-[#C5A065] transition-colors rounded-sm"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#C5A065]" aria-hidden="true" />
+              Chiama Ora
+            </a>
+
+            <a
+              href={siteConfig.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-5 w-full inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
             >
-              Prenota Ora
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+              Come Arrivare
             </a>
-          ) : (
-            <a
-              href="/#prenota"
-              onClick={(e) => handleLinkClick(e, 'home', 'prenota')}
-              className="mt-5 w-full inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#C5A065] text-[#0D0D0F] hover:bg-[#D4B27A] transition-colors rounded-sm"
-            >
-              Prenota Ora
-            </a>
-          )}
+          </div>
         </div>
       )}
     </header>
