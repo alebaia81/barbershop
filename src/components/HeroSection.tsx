@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { getOpeningStatus, type OpeningStatus } from '../utils/openingHours';
@@ -8,6 +8,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenListino }: HeroSectionProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [status, setStatus] = useState<OpeningStatus>(() =>
     getOpeningStatus(siteConfig.schedule)
   );
@@ -19,6 +20,16 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
     return () => window.clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.play().catch(() => {
+      // Autoplay blocked (e.g. iOS Low Power Mode): poster image stays visible cleanly
+    });
+  }, []);
+
   return (
     <section
       id="top"
@@ -27,14 +38,17 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
     >
       {/* Background Video */}
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
         playsInline
+        preload="auto"
+        disablePictureInPicture
         poster={siteConfig.media.heroPoster}
         src={siteConfig.media.heroVideo}
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="hero-bg-video pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
       />
 
       {/* Dark editorial gradient overlay (lighter & bottom-focused on mobile so the shop video shines) */}

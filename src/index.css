@@ -37,6 +37,17 @@
   }
 }
 
+/* Hide native Safari/iOS play button overlay on decorative background video */
+video.hero-bg-video::-webkit-media-controls,
+video.hero-bg-video::-webkit-media-controls-panel,
+video.hero-bg-video::-webkit-media-controls-play-button,
+video.hero-bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
 /* Custom subtle date input styling on dark background */
 input[type="date"] {
   color-scheme: dark;
