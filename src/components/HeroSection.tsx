@@ -49,13 +49,15 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
       aria-label="Presentazione"
       className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-12 md:py-28 overflow-hidden"
     >
-      {/* Static Hero Image (always visible immediately, and clean fallback when iOS Low Power Mode blocks video) */}
-      <img
-        src={siteConfig.media.heroPoster}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
-      />
+      {/* Static Hero Image Fallback (rendered only when autoplay is blocked, e.g. iOS Low Power Mode, avoiding any mismatched image flash before the video starts) */}
+      {autoplayBlocked && (
+        <img
+          src={siteConfig.media.heroPoster}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+        />
+      )}
 
       {/* Background Video (unmounted if autoplay is blocked so iOS never renders a Play button) */}
       {!autoplayBlocked && (
