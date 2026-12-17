@@ -9,6 +9,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ onOpenListino }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoVisible, setVideoVisible] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [status, setStatus] = useState<OpeningStatus>(() =>
     getOpeningStatus(siteConfig.schedule)
   );
@@ -22,13 +24,24 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || autoplayBlocked) return;
+
     video.defaultMuted = true;
     video.muted = true;
-    video.play().catch(() => {
-      // Autoplay blocked (e.g. iOS Low Power Mode): poster image stays visible cleanly
-    });
-  }, []);
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setVideoVisible(true);
+        })
+        .catch(() => {
+          // iOS Low Power Mode or strict autoplay policy blocks playback:
+          // unmount <video> completely so WebKit never shows a centered Play icon.
+          setAutoplayBlocked(true);
+        });
+    }
+  }, [autoplayBlocked]);
 
   return (
     <section
@@ -36,20 +49,32 @@ export function HeroSection({ onOpenListino }: HeroSectionProps) {
       aria-label="Presentazione"
       className="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-12 md:py-28 overflow-hidden"
     >
-      {/* Background Video */}
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        poster={siteConfig.media.heroPoster}
-        src={siteConfig.media.heroVideo}
+      {/* Static Hero Image (always visible immediately, and clean fallback when iOS Low Power Mode blocks video) */}
+      <img
+        src={siteConfig.media.heroPoster}
+        alt=""
         aria-hidden="true"
-        className="hero-bg-video pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
       />
+
+      {/* Background Video (unmounted if autoplay is blocked so iOS never renders a Play button) */}
+      {!autoplayBlocked && (
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          onPlaying={() => setVideoVisible(true)}
+          src={siteConfig.media.heroVideo}
+          aria-hidden="true"
+          className={`hero-bg-video pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
+            videoVisible ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
 
       {/* Dark editorial gradient overlay (lighter & bottom-focused on mobile so the shop video shines) */}
       <div
